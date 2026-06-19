@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宮崎株式会社 方向性コンパス</title>
+<style>
+  :root{
+    --paper:#FAF6EE;
+    --paper-deep:#F0E9D8;
+    --ink:#2B2A28;
+    --ink-soft:#6B655C;
+    --brass:#B08642;
+    --brass-deep:#8A6627;
+    --sales:#1C7293;
+    --office:#B85042;
+    --factory:#028090;
+    --manage:#6D2E46;
+    --line:#D9CFB8;
+    --good:#3F7D52;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 36px 20px 80px;
+  }
+
+  /* ---------- header ---------- */
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:0.22em;
+    color: var(--brass-deep);
+    font-weight:700;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  h1{
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    margin-bottom: 10px;
+  }
+  .lede{
+    color: var(--ink-soft);
+    font-size: 14.5px;
+    max-width: 540px;
+    margin-bottom: 28px;
+  }
+
+  .compass-divider{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin: 28px 0 22px;
+    color: var(--brass-deep);
+  }
+  .compass-divider::before, .compass-divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: var(--line);
+  }
+  .compass-divider span{
+    font-size:12px;
+    letter-spacing:0.15em;
+    font-weight:700;
+  }
+
+  /* ---------- progress ---------- */
+  .progress-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom: 18px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .progress-track{
+    position:relative;
+    height:6px;
+    border-radius:6px;
+    background: var(--paper-deep);
+    overflow:hidden;
+    margin-bottom: 26px;
+  }
+  .progress-fill{
+    position:absolute; left:0; top:0; bottom:0;
+    width:0%;
+    background: linear-gradient(90deg, var(--brass), var(--brass-deep));
+    border-radius:6px;
+    transition: width .35s ease;
+  }
+
+  /* ---------- question card ---------- */
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding: 30px 26px;
+    box-shadow: 0 1px 0 rgba(43,42,40,0.03), 0 12px 24px -16px rgba(43,42,40,0.18);
+  }
+  .qnum{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.1em;
+    color: var(--brass-deep);
+    margin-bottom: 12px;
+  }
+  .qtext{
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 26px;
+    line-height:1.6;
+  }
+
+  .scale{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:10px;
+  }
+  .scale button{
+    flex:1;
+    aspect-ratio: 1;
+    border-radius:50%;
+    border: 2px solid var(--line);
+    background: var(--paper);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:14px;
+    font-weight:700;
+    color: var(--ink-soft);
+    transition: all .15s ease;
+  }
+  .scale button:hover{
+    border-color: var(--brass);
+    transform: translateY(-2px);
+  }
+  .scale button.selected{
+    background: var(--brass);
+    border-color: var(--brass-deep);
+    color:#fff;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px -6px rgba(138,102,39,0.55);
+  }
+  .scale-labels{
+    display:flex;
+    justify-content:space-between;
+    font-size:11.5px;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+    padding: 0 2px;
+  }
+  .scale-labels span:last-child{ text-align:right; }
+
+  .nav-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .btn{
+    border:none;
+    border-radius:999px;
+    padding: 12px 26px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    font-family:inherit;
+    transition: all .15s ease;
+  }
+  .btn-ghost{
+    background:transparent;
+    color: var(--ink-soft);
+  }
+  .btn-ghost:hover{ color: var(--ink); }
+  .btn-ghost:disabled{ opacity:0.3; cursor:default; }
+  .btn-primary{
+    background: var(--ink);
+    color:#fff;
+  }
+  .btn-primary:hover{ background:#000; }
+  .btn-primary:disabled{
+    background: var(--line);
+    color: var(--ink-soft);
+    cursor:default;
+  }
+
+  /* ---------- intro / start screen ---------- */
+  .start-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding: 34px 28px;
+    box-shadow: 0 1px 0 rgba(43,42,40,0.03), 0 12px 24px -16px rgba(43,42,40,0.18);
+  }
+  .start-card p{ margin-bottom:14px; font-size:14.5px; color: var(--ink-soft); }
+  .legend-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:10px;
+    margin: 20px 0 26px;
+  }
+  .legend-chip{
+    display:flex; align-items:center; gap:10px;
+    padding:10px 14px;
+    border-radius:12px;
+    background: var(--paper-deep);
+    font-size:13.5px;
+    font-weight:700;
+  }
+  .dot{ width:10px; height:10px; border-radius:50%; flex-shrink:0;}
+
+  /* ---------- result screen ---------- */
+  .result-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding: 30px 26px 26px;
+    box-shadow: 0 1px 0 rgba(43,42,40,0.03), 0 12px 24px -16px rgba(43,42,40,0.18);
+  }
+  .result-title{
+    font-size:13px;
+    color: var(--ink-soft);
+    margin-bottom: 4px;
+  }
+  .result-name{
+    font-size:24px;
+    font-weight:800;
+    margin-bottom: 22px;
+  }
+  #radarSvg{ display:block; margin: 0 auto 18px; max-width:100%; height:auto; }
+
+  .score-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin: 22px 0 8px;
+  }
+  .score-row{
+    display:grid;
+    grid-template-columns: 70px 1fr 46px;
+    align-items:center;
+    gap:12px;
+    font-size:13.5px;
+  }
+  .score-row .label{ font-weight:700; }
+  .score-bar-track{
+    height:10px;
+    border-radius:8px;
+    background: var(--paper-deep);
+    overflow:hidden;
+  }
+  .score-bar-fill{
+    height:100%;
+    border-radius:8px;
+    transition: width .6s ease;
+  }
+  .score-val{ text-align:right; font-weight:700; color: var(--ink-soft); }
+
+  .insight-box{
+    margin-top: 26px;
+    padding: 20px 20px;
+    border-radius:14px;
+    background: var(--paper-deep);
+    font-size: 14px;
+  }
+  .insight-box .top-label{
+    font-size:11.5px;
+    letter-spacing:0.1em;
+    font-weight:700;
+    color: var(--brass-deep);
+    margin-bottom: 8px;
+    text-transform:uppercase;
+  }
+  .insight-box p{ margin-bottom: 8px; }
+  .insight-box p:last-child{ margin-bottom:0; }
+
+  .result-actions{
+    display:flex;
+    gap:10px;
+    margin-top:26px;
+    flex-wrap:wrap;
+  }
+
+  footer.note{
+    text-align:center;
+    font-size:12px;
+    color: var(--ink-soft);
+    margin-top: 30px;
+  }
+
+  @media (max-width:480px){
+    h1{ font-size:23px; }
+    .qtext{ font-size:17px; }
+    .card, .start-card, .result-card{ padding: 24px 18px; }
+    .scale button{ font-size:12px; }
+    .legend-grid{ grid-template-columns: 1fr; }
+    .score-row{ grid-template-columns: 56px 1fr 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">宮崎株式会社　人事評価サポートツール</div>
+  <h1>方向性コンパス</h1>
+  <p class="lede">今の自分が、営業・事務・製造・管理のどの方向に心地よさや手応えを感じているか。正解はありません。今のあなたの感覚を、ゆっくり選んでみてください。</p>
+
+  <div id="app"></div>
+
+  <footer class="note">診断結果は記録・保存されません。何度でも、気分が変わったときにやり直せます。</footer>
+</div>
+
+<script>
+const QUESTIONS = [
+  { text: "知らない人に話しかけたり、新しい人と関係を築くのは苦ではない方だ。", weights:{sales:3, office:0, factory:0, manage:1} },
+  { text: "誰かの「困った」を聞くと、力になりたいと自然に動いてしまう。", weights:{sales:2, office:1, factory:0, manage:2} },
+  { text: "結果や数字が、目に見える形で出る仕事にやりがいを感じる。", weights:{sales:3, office:0, factory:1, manage:1} },
+  { text: "断られても、次の一手を考えるのが嫌いではない。", weights:{sales:3, office:0, factory:0, manage:0} },
+
+  { text: "細かい数字や文字を、最後まで丁寧に確認する作業が得意だ。", weights:{sales:0, office:3, factory:1, manage:0} },
+  { text: "複数の作業を整理し、順番ややり方を組み立てるのが好きだ。", weights:{sales:0, office:3, factory:1, manage:1} },
+  { text: "同じ作業でも、毎回同じ精度でこなせるよう心がけている。", weights:{sales:0, office:3, factory:2, manage:0} },
+  { text: "誰かに頼まれる前に、必要な準備を整えておきたいタイプだ。", weights:{sales:0, office:2, factory:1, manage:1} },
+
+  { text: "手や体を動かして、何かを形にする作業が心地よい。", weights:{sales:0, office:0, factory:3, manage:0} },
+  { text: "「これはどうやって作られているのか」が気になる方だ。", weights:{sales:0, office:0, factory:3, manage:0} },
+  { text: "道具や機械を、自分なりに使いやすく工夫するのが楽しい。", weights:{sales:0, office:1, factory:3, manage:0} },
+  { text: "黙々と一つのことに集中する時間が、自分には合っている。", weights:{sales:-1, office:1, factory:3, manage:0} },
+
+  { text: "周りのメンバーの様子が気になり、つい声をかけてしまう。", weights:{sales:1, office:0, factory:1, manage:3} },
+  { text: "意見が分かれたとき、間に入って整理する役回りになることが多い。", weights:{sales:1, office:1, factory:0, manage:3} },
+  { text: "全体の状況を把握してから、判断や指示を出す方が落ち着く。", weights:{sales:0, office:1, factory:0, manage:3} },
+  { text: "誰かが成長していく姿を見ると、自分のことのように嬉しくなる。", weights:{sales:0, office:0, factory:1, manage:3} },
+
+  { text: "新しいやり方を思いついたら、まず試してみたくなる。", weights:{sales:2, office:1, factory:2, manage:1} },
+  { text: "一人で進める仕事より、誰かと一緒に進める仕事の方が好きだ。", weights:{sales:2, office:1, factory:1, manage:2} },
+];
+
+const TYPES = {
+  sales:  { label:"営業", color:"var(--sales)",  hex:"#1C7293", desc:"人と関わり、外に向かって動くことに力が湧くタイプです。お客様の困りごとに気づき、自分の言葉で橋渡しをする場面で力を発揮します。" },
+  office: { label:"事務", color:"var(--office)", hex:"#B85042", desc:"正確さと積み重ねを大事にするタイプです。物事を整え、誰かが安心して仕事を進められる土台をつくる場面で力を発揮します。" },
+  factory:{ label:"製造", color:"var(--factory)",hex:"#028090", desc:"手を動かし、形にすることに心地よさを感じるタイプです。品質や工夫を積み重ね、確かなものをつくる場面で力を発揮します。" },
+  manage: { label:"管理", color:"var(--manage)", hex:"#6D2E46", desc:"周りの様子に気づき、支えることに自然と動くタイプです。チームの状況を見渡し、人を育てる場面で力を発揮します。" },
+};
+
+const ORDER = ["sales","office","factory","manage"];
+
+let answers = new Array(QUESTIONS.length).fill(null);
+let current = 0;
+let screen = "start"; // start | quiz | result
+
+const app = document.getElementById("app");
+
+function render(){
+  if(screen === "start") return renderStart();
+  if(screen === "quiz") return renderQuiz();
+  if(screen === "result") return renderResult();
+}
+
+function renderStart(){
+  app.innerHTML = `
+    <div class="start-card">
+      <p>全${QUESTIONS.length}問、すべて「そう思わない」〜「そう思う」の5段階で答えます。所要時間はおよそ3分です。</p>
+      <p>結果は、4つの方向性のどれかに当てはめるものではなく、今のあなたの中にある複数の側面を、レーダーチャートで見せるものです。</p>
+      <div class="legend-grid">
+        ${ORDER.map(k => `
+          <div class="legend-chip">
+            <span class="dot" style="background:${TYPES[k].hex}"></span>
+            ${TYPES[k].label}
+          </div>
+        `).join("")}
+      </div>
+      <div class="nav-row" style="justify-content:flex-end;">
+        <button class="btn btn-primary" id="startBtn">診断をはじめる</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("startBtn").onclick = () => {
+    screen = "quiz";
+    render();
+  };
+}
+
+function renderQuiz(){
+  const q = QUESTIONS[current];
+  const pct = Math.round(((current) / QUESTIONS.length) * 100);
+  const scaleLabels = ["そう思わない","","ふつう","","そう思う"];
+
+  app.innerHTML = `
+    <div class="progress-row">
+      <span>質問 ${current+1} / ${QUESTIONS.length}</span>
+      <span>${pct}%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+
+    <div class="card">
+      <div class="qnum">QUESTION ${String(current+1).padStart(2,"0")}</div>
+      <div class="qtext">${q.text}</div>
+      <div class="scale">
+        ${[1,2,3,4,5].map(v => `
+          <button data-v="${v}" class="${answers[current]===v ? 'selected':''}">${v}</button>
+        `).join("")}
+      </div>
+      <div class="scale-labels">
+        <span>そう思わない</span>
+        <span>そう思う</span>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-ghost" id="backBtn" ${current===0 ? 'disabled':''}>戻る</button>
+        <button class="btn btn-primary" id="nextBtn" ${answers[current]===null ? 'disabled':''}>${current === QUESTIONS.length-1 ? '結果を見る' : '次へ'}</button>
+      </div>
+    </div>
+  `;
+
+  app.querySelectorAll(".scale button").forEach(btn => {
+    btn.onclick = () => {
+      answers[current] = parseInt(btn.dataset.v, 10);
+      render();
+    };
+  });
+  document.getElementById("backBtn").onclick = () => {
+    if(current > 0){ current -= 1; render(); }
+  };
+  document.getElementById("nextBtn").onclick = () => {
+    if(answers[current] === null) return;
+    if(current === QUESTIONS.length - 1){
+      screen = "result";
+      render();
+    } else {
+      current += 1;
+      render();
+    }
+  };
+}
+
+function computeScores(){
+  const raw = {sales:0, office:0, factory:0, manage:0};
+  const maxRaw = {sales:0, office:0, factory:0, manage:0};
+
+  QUESTIONS.forEach((q, i) => {
+    const a = answers[i]; // 1..5
+    const centered = a - 3; // -2..2
+    ORDER.forEach(k => {
+      const w = q.weights[k];
+      raw[k] += w * centered;
+      maxRaw[k] += Math.abs(w) * 2;
+    });
+  });
+
+  const scores = {};
+  ORDER.forEach(k => {
+    const base = maxRaw[k] === 0 ? 0 : raw[k] / maxRaw[k]; // -1..1
+    scores[k] = Math.round(((base + 1) / 2) * 100); // 0..100
+  });
+  return scores;
+}
+
+function buildRadarSVG(scores){
+  const size = 360;
+  const center = size/2;
+  const maxR = 130;
+  const levels = 4;
+  const n = ORDER.length;
+  const angleStep = (Math.PI*2)/n;
+  const startAngle = -Math.PI/2;
+
+  function pointFor(i, value01){
+    const angle = startAngle + i*angleStep;
+    const r = maxR * value01;
+    return [center + r*Math.cos(angle), center + r*Math.sin(angle)];
+  }
+
+  let gridRings = "";
+  for(let lvl=1; lvl<=levels; lvl++){
+    const v = lvl/levels;
+    const pts = ORDER.map((_,i)=>pointFor(i, v).join(",")).join(" ");
+    gridRings += `<polygon points="${pts}" fill="none" stroke="#D9CFB8" stroke-width="1"/>`;
+  }
+
+  let spokes = "";
+  let labels = "";
+  ORDER.forEach((k,i)=>{
+    const [x,y] = pointFor(i,1);
+    spokes += `<line x1="${center}" y1="${center}" x2="${x}" y2="${y}" stroke="#D9CFB8" stroke-width="1"/>`;
+    const labelR = maxR + 34;
+    const angle = startAngle + i*angleStep;
+    const lx = center + labelR*Math.cos(angle);
+    const ly = center + labelR*Math.sin(angle);
+    labels += `<text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="14" font-weight="700" fill="${TYPES[k].hex}">${TYPES[k].label}</text>`;
+  });
+
+  const dataPts = ORDER.map((k,i) => pointFor(i, Math.max(scores[k],4)/100));
+  const dataPath = dataPts.map(p=>p.join(",")).join(" ");
+
+  const dots = ORDER.map((k,i)=>{
+    const [x,y] = dataPts[i];
+    return `<circle cx="${x}" cy="${y}" r="5" fill="${TYPES[k].hex}" stroke="#fff" stroke-width="2"/>`;
+  }).join("");
+
+  return `
+  <svg id="radarSvg" viewBox="0 0 ${size} ${size+30}" width="100%">
+    <g transform="translate(0,10)">
+      ${gridRings}
+      ${spokes}
+      <polygon points="${dataPath}" fill="rgba(176,134,66,0.28)" stroke="#8A6627" stroke-width="2.5"/>
+      ${dots}
+      ${labels}
+    </g>
+  </svg>
+  `;
+}
+
+function renderResult(){
+  const scores = computeScores();
+  const sorted = [...ORDER].sort((a,b)=>scores[b]-scores[a]);
+  const top = sorted[0];
+  const second = sorted[1];
+  const gap = scores[top] - scores[second];
+
+  let insightText;
+  if(gap <= 8){
+    insightText = `<p><strong>${TYPES[top].label}</strong>と<strong>${TYPES[second].label}</strong>、どちらの方向性にも近い感覚を持っているようです。一つに絞らず、両方の要素を活かせる役割を考えてみるのも良さそうです。</p>`;
+  } else {
+    insightText = `<p>今のあなたは、<strong>${TYPES[top].label}</strong>の方向に最も近い感覚を持っているようです。${TYPES[top].desc}</p>`;
+  }
+
+  app.innerHTML = `
+    <div class="result-card">
+      <div class="result-title">あなたの方向性</div>
+      <div class="result-name">${TYPES[top].label}に最も近い感覚</div>
+
+      ${buildRadarSVG(scores)}
+
+      <div class="score-list">
+        ${ORDER.map(k => `
+          <div class="score-row">
+            <span class="label" style="color:${TYPES[k].hex}">${TYPES[k].label}</span>
+            <div class="score-bar-track"><div class="score-bar-fill" style="width:${scores[k]}%; background:${TYPES[k].hex}"></div></div>
+            <span class="score-val">${scores[k]}</span>
+          </div>
+        `).join("")}
+      </div>
+
+      <div class="insight-box">
+        <div class="top-label">今のあなたについて</div>
+        ${insightText}
+        <p>この結果は「これに決めるべき」という判断ではなく、今の自分の感覚を確認するための一つの材料です。気になったことを、人事評価シートの本人記入欄や、上司との面談で話してみてください。</p>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-ghost" id="retryBtn">もう一度診断する</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("retryBtn").onclick = () => {
+    answers = new Array(QUESTIONS.length).fill(null);
+    current = 0;
+    screen = "quiz";
+    render();
+  };
+}
+
+render();
+</script>
+</body>
+</html>
